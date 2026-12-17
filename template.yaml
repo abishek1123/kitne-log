@@ -32,7 +32,7 @@ Resources:
   App:
     Type: AWS::Serverless::Function
     Properties:
-      CodeUri: backend/
+      CodeUri: build/
       Handler: app.handler
       Runtime: python3.13
       Architectures: [arm64]
