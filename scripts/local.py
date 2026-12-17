@@ -5,6 +5,7 @@
 
 Needs: pip install "moto[dynamodb]" -r backend/requirements.txt
 """
+import base64
 import os
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -34,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
         n = int(self.headers.get("content-length") or 0)
         r = app.handler({"requestContext": {"http": {"method": self.command, "path": self.path.split("?")[0]}},
                          "headers": dict(self.headers), "body": self.rfile.read(n).decode() if n else None}, None)
-        body = r["body"].encode()
+        body = base64.b64decode(r["body"]) if r.get("isBase64Encoded") else r["body"].encode()
         self.send_response(r["statusCode"])
         for k, v in r["headers"].items():
             self.send_header(k, v)
@@ -42,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    do_POST = do_GET
+    do_POST = do_PATCH = do_GET
 
     def log_message(self, *a): ...
 
