@@ -1,0 +1,103 @@
+# lang | invited | mehendi | wedding | reception | ask | reply
+# 4 = exactly 4, 4-5 = range, ?4 = unsure up to 4, x = not coming, . = nothing said, * = any (reply is unclear)
+# j/v/n after a number = jain / veg / non-veg counts. ask = yes when a follow-up question is needed.
+en|4|4|4|4|no|Yes! All 4 of us will be there for everything.
+en|4|.|4-5|5|no|We'll be 4 or 5 for the wedding and definitely 5 for the reception
+en|2|x|2|2|no|My wife and I will come for the wedding and reception. Can't make the mehendi, sorry!
+en|3|x|x|x|no|So sorry, we're in Dubai till February. Have a wonderful day!
+en|5|x|x|3|no|Only the reception for us, 3 people
+en|4|4v4|4v4|4v4|no|4 of us for all functions, all vegetarian please
+en|6|6j2|6j2|6j2|no|Count all six of us in for every function. Two of us eat Jain food.
+en|1|x|1|x|no|just me, and just for the wedding
+en|4|?4|?4|?4|no|Not sure yet, waiting for leave approval. Max 4 of us if it works out.
+en|5|*|*|*|yes|Coming for some of it!
+en|4|5|5|5|no|We are 4 plus my mother-in-law, all functions
+en|3|2|3|3|no|Mehendi only 2 of us as my son has an exam, wedding and reception all 3
+en|8|.|.|6|no|6 from our team for the reception
+en|4|x|4n4|4n4|no|4 non veg plates for wedding and reception. Skipping mehendi
+en|2|.|2|?2|no|2 for the wedding for sure, reception maybe
+en|5|3-5|3-5|3-5|no|Between 3 and 5 of us for everything, depends on the kids' exams
+en|4|4|4|4|no|Wouldn't miss it for the world!! whole family is coming to all the functions
+en|3|x|2|x|no|My husband is travelling so only 2 of us, only the wedding
+en|6|.|6|4|no|wedding all 6, reception the kids will stay home so just 4 adults
+en|2|x|x|x|no|Congratulations! Sadly we won't be able to attend any of the functions.
+en|4|4|x|4|no|Can't do the 23rd, but we're 4 for mehendi and 4 for reception
+en|4|4j1v1n2|4j1v1n2|4j1v1n2|no|All 4 at all functions: 2 non-veg, 1 veg, 1 jain
+en|10|x|x|7-8|no|7-8 hostel friends, reception only
+en|3|3|3|3|no|yep 3 ppl all days
+en|5|.|5|.|no|We are five for the wedding. Will there be parking?
+en|4|*|*|*|yes|Thanks for the invite, will let you know soon
+en|2|3|3|3|no|2 of us and our baby nurse, so 3 plates each day
+en|4|x|4|4|no|4 of us, everything except mehendi
+en|6|2|6|6|no|only the 2 girls for mehendi, all 6 of us after that
+en|3|.|3|.|no|3 for the muhurtham. One of us uses a wheelchair.
+hinglish|5|5|5|5|no|haan ji hum paancho aayenge sabhi functions mein
+hinglish|4|x|4|4|no|mehendi mein nahi aa payenge, shaadi aur reception mein 4 log
+hinglish|3|x|x|3|no|sirf reception mein aayenge, 3 log
+hinglish|4|x|x|x|no|Maaf karna, us din exam hai, hum log kisi function mein nahi aa payenge
+hinglish|4|4-5|4-5|4-5|no|4-5 log aayenge sab functions mein, bhaiya ka pakka nahi hai
+hinglish|6|?6|?6|?6|no|dekhte hain, ho sakta hai 6 log aa jayein
+hinglish|4|5|5|5|no|hum chaar aur dadi, teeno din
+hinglish|2|.|2|2|no|shaadi aur reception dono mein main aur meri wife
+hinglish|5|5j3|5j3|5j3|no|5 log, sab functions, 3 ka khana Jain
+hinglish|4|x|2|4|no|shaadi mein sirf main aur papa, reception mein chaaro, mehendi skip
+hinglish|7|7|7|7|no|poora khandaan aa raha hai bhai, saat log, har function
+hinglish|4|*|*|*|yes|aa jayenge yaar tension mat le, kaun kaun abhi pata nahi
+hinglish|3|.|3v3|.|no|shadi me 3 log pure veg
+hinglish|4|4|4|x|no|reception ke din train hai wapas, baaki dono mein 4 log
+hinglish|5|2|5|5|no|mehendi me sirf ladies 2, shaadi reception me 5
+hinglish|2|x|2|x|no|bas shaadi mein aa payenge hum dono
+hinglish|6|.|.|4-6|no|reception mein 4 se 6 log
+hinglish|3|.|3|?3|no|shaadi pakki 3 log, reception ka dekhte hain
+hinglish|4|x|x|x|no|nahi aa payenge bhaiya, bahut bahut badhai ho
+hinglish|8|.|8n8|8n8|no|8 log shaadi reception, sab non veg wale hain
+hinglish|4|3|3|3|no|beti hostel mein hai to hum 3 hi aayenge, sab function
+hinglish|1|1|1|1|no|main akela aaunga, teeno din pakka
+hinglish|5|*|*|*|yes|kitne baje hai function?
+hinglish|4|.|4j2v2|.|no|shaadi mein 4, do jain do veg
+hinglish|6|x|6|6|no|mehendi chhod ke sab mein 6 log
+hi|4|4|4|4|no|जी हम चारों सभी कार्यक्रमों में आएंगे
+hi|5|x|x|5|no|सिर्फ रिसेप्शन में आएंगे, 5 लोग
+hi|3|x|x|x|no|माफ़ कीजिए, हम नहीं आ पाएंगे। बहुत शुभकामनाएं
+hi|4|.|3-4|.|no|शादी में 3 या 4 लोग आएंगे
+hi|6|?6|?6|?6|no|अभी पक्का नहीं है, कोशिश करेंगे, ज़्यादा से ज़्यादा 6 लोग
+hi|2|x|2|2|no|मेहंदी में नहीं आ पाएंगे, शादी और रिसेप्शन में हम दोनों आएंगे
+hi|4|5|5|5|no|हम चार और माताजी, तीनों दिन
+hi|5|.|5j5|5j5|no|शादी और रिसेप्शन में 5 लोग, सबका जैन खाना
+hi|4|2|4|4|no|मेहंदी में 2, शादी और रिसेप्शन में 4
+hi|3|*|*|*|yes|निमंत्रण मिला, बहुत खुशी हुई
+hi|7|7|7|x|no|रिसेप्शन में नहीं रुक पाएंगे, मेहंदी और शादी में सातों आएंगे
+hi|2|x|1|x|no|बस शादी में मैं अकेला आऊंगा
+hi|4|.|4v4|.|no|शादी में चार लोग, सब शाकाहारी
+hi|6|.|6|?6|no|शादी में 6 लोग पक्का, रिसेप्शन का बाद में बताएंगे
+hi|4|3|3|3|no|बेटा बाहर है इसलिए हम तीन ही आएंगे, सभी कार्यक्रमों में
+tanglish|4|4|4|4|no|naanga naalu perum ella function-kum varom
+tanglish|3|x|x|3|no|reception mattum varom, 3 per
+tanglish|5|x|x|x|no|sorry pa, engalala vara mudiyadhu, exam iruku
+tanglish|4|.|4-5|.|no|kalyanathuku 4 illa 5 per varuvom
+tanglish|2|x|2|2|no|mehendi-ku vara mudiyadhu, kalyanam reception rendukum naanga rendu perum varom
+tanglish|6|?6|?6|?6|no|paakkalaam, leave kedacha 6 per varuvom
+tanglish|4|5|5|5|no|naanga naalu per plus paati, moonu naalum
+tanglish|3|.|3v3|.|no|muhurtham-ku 3 per, ellarum veg
+tanglish|5|2|5|5|no|mehendi ku ponnunga 2 per mattum, matha rendukum 5 perum
+tanglish|4|*|*|*|yes|kandippa varom da, ethana per nu apram solren
+tanglish|2|x|1|x|no|kalyanathuku mattum naan oruthan varen
+tanglish|6|.|6n6|6n6|no|kalyanam reception rendukum 6 per, ellarum non veg
+tanglish|4|4|4|x|no|reception anniku oorla illa, matha rendukum 4 per varom
+tanglish|8|.|.|6-8|no|reception-ku 6 to 8 per office-la irundhu varuvom
+tanglish|3|.|3|?3|no|kalyanathuku 3 per confirm, reception doubt dhaan
+tanglish|4|3|3|3|no|paiyan US-la irukan, so 3 per dhaan ella function-kum
+tanglish|5|x|5|5|no|mehendi thavira ellathukum 5 per
+tanglish|1|1|1|1|no|naan mattum dhaan, aana moonu function-kum varen
+ta|4|4|4|4|no|நாங்க நாலு பேரும் எல்லா நிகழ்ச்சிக்கும் வரோம்
+ta|3|x|x|3|no|ரிசப்ஷனுக்கு மட்டும் 3 பேர் வரோம்
+ta|5|x|x|x|no|மன்னிக்கவும், எங்களால வர முடியாது. வாழ்த்துக்கள்!
+ta|4|.|4-5|.|no|கல்யாணத்துக்கு 4 இல்ல 5 பேர் வருவோம்
+ta|2|.|2|.|no|முகூர்த்தத்துக்கு நாங்க ரெண்டு பேரும் வரோம்
+ta|6|?6|?6|?6|no|பார்க்கலாம், லீவு கிடைச்சா 6 பேர் வருவோம்
+ta|4|5|5|5|no|நாங்க நாலு பேர், கூட பாட்டியும், மூணு நாளும்
+ta|3|.|3v3|3v3|no|கல்யாணம், ரிசப்ஷன் ரெண்டுக்கும் 3 பேர், எல்லாரும் சைவம்
+ta|5|x|5|5|no|மெஹந்திக்கு வர முடியாது, மத்த ரெண்டுக்கும் 5 பேர்
+ta|4|*|*|*|yes|பத்திரிகை கிடைச்சுது, ரொம்ப சந்தோஷம்
+ta|2|x|1|x|no|கல்யாணத்துக்கு மட்டும் நான் ஒருத்தன் வரேன்
+ta|6|.|6|4|no|கல்யாணத்துக்கு 6 பேர், ரிசப்ஷனுக்கு 4 பேர்

@@ -1,0 +1,530 @@
+{
+ "reader": "baseline",
+ "model": null,
+ "right": 28,
+ "total": 100,
+ "by_language": {
+  "en": [
+   9,
+   30
+  ],
+  "hinglish": [
+   8,
+   25
+  ],
+  "hi": [
+   3,
+   15
+  ],
+  "tanglish": [
+   4,
+   18
+  ],
+  "ta": [
+   4,
+   12
+  ]
+ },
+ "replies": [
+  {
+   "text": "Yes! All 4 of us will be there for everything.",
+   "ok": true,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "We'll be 4 or 5 for the wedding and definitely 5 for the reception",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "My wife and I will come for the wedding and reception. Can't make the mehendi, sorry!",
+   "ok": false,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "So sorry, we're in Dubai till February. Have a wonderful day!",
+   "ok": true,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "Only the reception for us, 3 people",
+   "ok": false,
+   "got": "[None, None, Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "4 of us for all functions, all vegetarian please",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "Count all six of us in for every function. Two of us eat Jain food.",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=6, people_max=6, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=6, people_max=6, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=6, people_max=6, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "just me, and just for the wedding",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=1, people_max=1, jain=0, veg=0, nonveg=0), None]"
+  },
+  {
+   "text": "Not sure yet, waiting for leave approval. Max 4 of us if it works out.",
+   "ok": true,
+   "got": "[Reading(status='unsure', people_min=0, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='unsure', people_min=0, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='unsure', people_min=0, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "Coming for some of it!",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "We are 4 plus my mother-in-law, all functions",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "Mehendi only 2 of us as my son has an exam, wedding and reception all 3",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "6 from our team for the reception",
+   "ok": true,
+   "got": "[None, None, Reading(status='coming', people_min=6, people_max=6, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "4 non veg plates for wedding and reception. Skipping mehendi",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "2 for the wedding for sure, reception maybe",
+   "ok": false,
+   "got": "[None, Reading(status='unsure', people_min=0, people_max=2, jain=0, veg=0, nonveg=0), Reading(status='unsure', people_min=0, people_max=2, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "Between 3 and 5 of us for everything, depends on the kids' exams",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "Wouldn't miss it for the world!! whole family is coming to all the functions",
+   "ok": true,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "My husband is travelling so only 2 of us, only the wedding",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), None]"
+  },
+  {
+   "text": "wedding all 6, reception the kids will stay home so just 4 adults",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=6, people_max=6, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=6, people_max=6, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "Congratulations! Sadly we won't be able to attend any of the functions.",
+   "ok": true,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "Can't do the 23rd, but we're 4 for mehendi and 4 for reception",
+   "ok": false,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), None, Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "All 4 at all functions: 2 non-veg, 1 veg, 1 jain",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "7-8 hostel friends, reception only",
+   "ok": false,
+   "got": "[None, None, Reading(status='coming', people_min=7, people_max=7, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "yep 3 ppl all days",
+   "ok": true,
+   "got": "[Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "We are five for the wedding. Will there be parking?",
+   "ok": true,
+   "got": "[None, Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0), None]"
+  },
+  {
+   "text": "Thanks for the invite, will let you know soon",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "2 of us and our baby nurse, so 3 plates each day",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "4 of us, everything except mehendi",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), None, None]"
+  },
+  {
+   "text": "only the 2 girls for mehendi, all 6 of us after that",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), None, None]"
+  },
+  {
+   "text": "3 for the muhurtham. One of us uses a wheelchair.",
+   "ok": true,
+   "got": "[None, Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), None]"
+  },
+  {
+   "text": "haan ji hum paancho aayenge sabhi functions mein",
+   "ok": true,
+   "got": "[Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "mehendi mein nahi aa payenge, shaadi aur reception mein 4 log",
+   "ok": false,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "sirf reception mein aayenge, 3 log",
+   "ok": false,
+   "got": "[None, None, Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "Maaf karna, us din exam hai, hum log kisi function mein nahi aa payenge",
+   "ok": true,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "4-5 log aayenge sab functions mein, bhaiya ka pakka nahi hai",
+   "ok": false,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "dekhte hain, ho sakta hai 6 log aa jayein",
+   "ok": true,
+   "got": "[Reading(status='unsure', people_min=0, people_max=6, jain=0, veg=0, nonveg=0), Reading(status='unsure', people_min=0, people_max=6, jain=0, veg=0, nonveg=0), Reading(status='unsure', people_min=0, people_max=6, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "hum chaar aur dadi, teeno din",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "shaadi aur reception dono mein main aur meri wife",
+   "ok": true,
+   "got": "[None, Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "5 log, sab functions, 3 ka khana Jain",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "shaadi mein sirf main aur papa, reception mein chaaro, mehendi skip",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "poora khandaan aa raha hai bhai, saat log, har function",
+   "ok": true,
+   "got": "[Reading(status='coming', people_min=7, people_max=7, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=7, people_max=7, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=7, people_max=7, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "aa jayenge yaar tension mat le, kaun kaun abhi pata nahi",
+   "ok": false,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "shadi me 3 log pure veg",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), None]"
+  },
+  {
+   "text": "reception ke din train hai wapas, baaki dono mein 4 log",
+   "ok": false,
+   "got": "[None, None, Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "mehendi me sirf ladies 2, shaadi reception me 5",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "bas shaadi mein aa payenge hum dono",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), None]"
+  },
+  {
+   "text": "reception mein 4 se 6 log",
+   "ok": false,
+   "got": "[None, None, Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "shaadi pakki 3 log, reception ka dekhte hain",
+   "ok": false,
+   "got": "[None, Reading(status='unsure', people_min=0, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='unsure', people_min=0, people_max=3, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "nahi aa payenge bhaiya, bahut bahut badhai ho",
+   "ok": true,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "8 log shaadi reception, sab non veg wale hain",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=8, people_max=8, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=8, people_max=8, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "beti hostel mein hai to hum 3 hi aayenge, sab function",
+   "ok": true,
+   "got": "[Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "main akela aaunga, teeno din pakka",
+   "ok": true,
+   "got": "[Reading(status='coming', people_min=1, people_max=1, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=1, people_max=1, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=1, people_max=1, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "kitne baje hai function?",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "shaadi mein 4, do jain do veg",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), None]"
+  },
+  {
+   "text": "mehendi chhod ke sab mein 6 log",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=6, people_max=6, jain=0, veg=0, nonveg=0), None, None]"
+  },
+  {
+   "text": "जी हम चारों सभी कार्यक्रमों में आएंगे",
+   "ok": true,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "सिर्फ रिसेप्शन में आएंगे, 5 लोग",
+   "ok": false,
+   "got": "[None, None, Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "माफ़ कीजिए, हम नहीं आ पाएंगे। बहुत शुभकामनाएं",
+   "ok": true,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "शादी में 3 या 4 लोग आएंगे",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), None]"
+  },
+  {
+   "text": "अभी पक्का नहीं है, कोशिश करेंगे, ज़्यादा से ज़्यादा 6 लोग",
+   "ok": false,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "मेहंदी में नहीं आ पाएंगे, शादी और रिसेप्शन में हम दोनों आएंगे",
+   "ok": false,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "हम चार और माताजी, तीनों दिन",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "शादी और रिसेप्शन में 5 लोग, सबका जैन खाना",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "मेहंदी में 2, शादी और रिसेप्शन में 4",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "निमंत्रण मिला, बहुत खुशी हुई",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "रिसेप्शन में नहीं रुक पाएंगे, मेहंदी और शादी में सातों आएंगे",
+   "ok": false,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "बस शादी में मैं अकेला आऊंगा",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), None]"
+  },
+  {
+   "text": "शादी में चार लोग, सब शाकाहारी",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), None]"
+  },
+  {
+   "text": "शादी में 6 लोग पक्का, रिसेप्शन का बाद में बताएंगे",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=6, people_max=6, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=6, people_max=6, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "बेटा बाहर है इसलिए हम तीन ही आएंगे, सभी कार्यक्रमों में",
+   "ok": true,
+   "got": "[Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "naanga naalu perum ella function-kum varom",
+   "ok": true,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "reception mattum varom, 3 per",
+   "ok": false,
+   "got": "[None, None, Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "sorry pa, engalala vara mudiyadhu, exam iruku",
+   "ok": true,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "kalyanathuku 4 illa 5 per varuvom",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "mehendi-ku vara mudiyadhu, kalyanam reception rendukum naanga rendu perum varom",
+   "ok": false,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "paakkalaam, leave kedacha 6 per varuvom",
+   "ok": true,
+   "got": "[Reading(status='unsure', people_min=0, people_max=6, jain=0, veg=0, nonveg=0), Reading(status='unsure', people_min=0, people_max=6, jain=0, veg=0, nonveg=0), Reading(status='unsure', people_min=0, people_max=6, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "naanga naalu per plus paati, moonu naalum",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "muhurtham-ku 3 per, ellarum veg",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), None]"
+  },
+  {
+   "text": "mehendi ku ponnunga 2 per mattum, matha rendukum 5 perum",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), None, None]"
+  },
+  {
+   "text": "kandippa varom da, ethana per nu apram solren",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "kalyanathuku mattum naan oruthan varen",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "kalyanam reception rendukum 6 per, ellarum non veg",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=6, people_max=6, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=6, people_max=6, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "reception anniku oorla illa, matha rendukum 4 per varom",
+   "ok": false,
+   "got": "[None, None, Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "reception-ku 6 to 8 per office-la irundhu varuvom",
+   "ok": false,
+   "got": "[None, None, Reading(status='coming', people_min=6, people_max=6, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "kalyanathuku 3 per confirm, reception doubt dhaan",
+   "ok": false,
+   "got": "[None, None, Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "paiyan US-la irukan, so 3 per dhaan ella function-kum",
+   "ok": true,
+   "got": "[Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "mehendi thavira ellathukum 5 per",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=5, people_max=5, jain=0, veg=0, nonveg=0), None, None]"
+  },
+  {
+   "text": "naan mattum dhaan, aana moonu function-kum varen",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "நாங்க நாலு பேரும் எல்லா நிகழ்ச்சிக்கும் வரோம்",
+   "ok": true,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "ரிசப்ஷனுக்கு மட்டும் 3 பேர் வரோம்",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "மன்னிக்கவும், எங்களால வர முடியாது. வாழ்த்துக்கள்!",
+   "ok": true,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "கல்யாணத்துக்கு 4 இல்ல 5 பேர் வருவோம்",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), None]"
+  },
+  {
+   "text": "முகூர்த்தத்துக்கு நாங்க ரெண்டு பேரும் வரோம்",
+   "ok": true,
+   "got": "[None, Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), None]"
+  },
+  {
+   "text": "பார்க்கலாம், லீவு கிடைச்சா 6 பேர் வருவோம்",
+   "ok": true,
+   "got": "[Reading(status='unsure', people_min=0, people_max=6, jain=0, veg=0, nonveg=0), Reading(status='unsure', people_min=0, people_max=6, jain=0, veg=0, nonveg=0), Reading(status='unsure', people_min=0, people_max=6, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "நாங்க நாலு பேர், கூட பாட்டியும், மூணு நாளும்",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "கல்யாணம், ரிசப்ஷன் ரெண்டுக்கும் 3 பேர், எல்லாரும் சைவம்",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=3, people_max=3, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "மெஹந்திக்கு வர முடியாது, மத்த ரெண்டுக்கும் 5 பேர்",
+   "ok": false,
+   "got": "[Reading(status='not_coming', people_min=0, people_max=0, jain=0, veg=0, nonveg=0), None, None]"
+  },
+  {
+   "text": "பத்திரிகை கிடைச்சுது, ரொம்ப சந்தோஷம்",
+   "ok": false,
+   "got": "[Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0), Reading(status='coming', people_min=4, people_max=4, jain=0, veg=0, nonveg=0)]"
+  },
+  {
+   "text": "கல்யாணத்துக்கு மட்டும் நான் ஒருத்தன் வரேன்",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=2, people_max=2, jain=0, veg=0, nonveg=0), None]"
+  },
+  {
+   "text": "கல்யாணத்துக்கு 6 பேர், ரிசப்ஷனுக்கு 4 பேர்",
+   "ok": false,
+   "got": "[None, Reading(status='coming', people_min=6, people_max=6, jain=0, veg=0, nonveg=0), None]"
+  }
+ ]
+}
