@@ -1,5 +1,4 @@
 import json
-import os
 
 import app
 import boto3
@@ -40,7 +39,7 @@ def view(made):
 def test_reply_moves_the_count():
     _, made = make()
     _, before = view(made)
-    assert before["summary"]["functions"][0]["plates"] == 2
+    assert before["summary"]["functions"][0]["high"] == 4
     code, g = call("POST", f"/api/g/{before['guests'][0]['token']}", {"text": "3 of us"})
     assert code == 200 and g["readings"]["wedding"]["people_min"] == 3
     _, after = view(made)
@@ -107,3 +106,46 @@ def test_demo_and_large_wedding():
 def test_no_path_escape():
     for p in ("/../app.py", "/app.py", "/..%2fapp.py", "/api/nope"):
         assert call("GET", p)[0] == 404
+
+
+def act(made, method, rest, body):
+    return call(method, f"/api/weddings/{made['id']}{rest}", body, **{"x-family-key": made["key"]})
+
+
+def test_family_pastes_a_reply_then_corrects_it():
+    _, made = make()
+    gid = view(made)[1]["guests"][0]["id"]
+    assert act(made, "POST", f"/guests/{gid}/reply", {"text": "3 of us"})[0] == 200
+    code, g = act(made, "PATCH", f"/guests/{gid}", {"readings": {"wedding": {
+        "status": "coming", "people_min": 2, "people_max": 4, "jain": 1}}})
+    assert code == 200 and g["readings"]["wedding"]["people_max"] == 4
+    assert act(made, "PATCH", f"/guests/{gid}", {"readings": {"wedding": {"status": "coming"}}})[0] == 400
+    assert act(made, "PATCH", f"/guests/{gid}", {"readings": {"nope": None}})[0] == 400
+    assert act(made, "PATCH", f"/guests/{gid}", {"readings": {"wedding": None}})[1]["readings"] == {}
+
+
+def test_every_family_action_needs_the_key():
+    _, made = make()
+    gid = view(made)[1]["guests"][0]["id"]
+    bad = {**made, "key": "wrong"}
+    for method, rest in (("PATCH", ""), ("POST", "/guests"), ("PATCH", f"/guests/{gid}"), ("POST", f"/guests/{gid}/reply")):
+        assert act(bad, method, rest, {"name": "x", "text": "x"})[0] == 404
+
+
+def test_settings_and_new_family():
+    _, made = make()
+    assert act(made, "PATCH", "", {"safety": 95, "waiting": 20})[0] == 200
+    assert act(made, "PATCH", "", {"safety": 100})[0] == 400
+    assert act(made, "PATCH", "", {"title": 1})[0] == 400
+    assert act(made, "POST", "/guests", {"name": "Late cousin", "invited": 2})[0] == 200
+    v = view(made)[1]
+    assert v["rates"]["waiting"] == 20 and v["summary"]["families"] == 2
+    assert call("GET", f"/api/g/{v['guests'][1]['token']}")[0] == 200
+
+
+def test_caterer_sheet_has_numbers_only():
+    _, made = call("POST", "/api/demo", {})
+    code, sheet = call("GET", f"/api/caterer/{view(made)[1]['share']}")
+    blob = json.dumps(sheet, ensure_ascii=False)
+    assert code == 200 and len(sheet["functions"]) == 3
+    assert "Sharma" not in blob and made["key"] not in blob and "cost" not in blob

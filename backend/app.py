@@ -12,18 +12,18 @@ from pathlib import Path
 
 from kitnelog import demo
 from kitnelog.counting import summary
-from kitnelog.models import Function, Guest, Wedding
+from kitnelog.models import DEFAULT_RATES, BadReading, Function, Guest, Reading, Wedding
 from kitnelog.store import Conflict, DynamoStore
 
 log = logging.getLogger()
 log.setLevel("INFO")
 WEB = Path(__file__).parent / "web"
-PAGES = {"/": "index.html", "/g": "guest.html", "/family": "family.html"}
+PAGES = {"/": "index.html", "/g": "guest.html", "/family": "family.html", "/caterer": "caterer.html"}
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
-         ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml"}
-CSP = ("default-src 'self'; style-src 'self' https://fonts.googleapis.com; "
-       "font-src https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'none'")
-MAX_GUESTS, MAX_REPLIES, MAX_TEXT = 600, 12, 600
+         ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml",
+         ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2"}
+CSP = "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+MAX_GUESTS, MAX_REPLIES, MAX_TEXT, MAX_CHAT = 600, 12, 600, 1500
 
 _store = None
 
@@ -72,7 +72,7 @@ def number(v, lo: int, hi: int, what: str) -> int:
 
 
 def create(title: str, functions: list[Function], guests: list[Guest], days: int) -> dict:
-    w = Wedding(secrets.token_hex(6), title, secrets.token_urlsafe(18), functions)
+    w = Wedding(secrets.token_hex(6), title, secrets.token_urlsafe(18), functions, secrets.token_urlsafe(12))
     for i, g in enumerate(guests):
         g.id, g.token = f"{i:04d}", secrets.token_urlsafe(12)
     store().create(w, guests, days)
@@ -105,13 +105,26 @@ def post_wedding(body: dict) -> dict:
     return create(text(body.get("title"), 80, "Title"), functions, guests, 180)
 
 
-def family_view(wid: str, key: str) -> dict:
-    found = store().load(wid)
-    if not found or not hmac.compare_digest(found[0].family_key.encode(), (key or "").encode()):
+def check_key(w: Wedding | None, key: str) -> None:
+    if not w or not hmac.compare_digest(w.family_key.encode(), (key or "").encode()):
         raise Http(404, "Wedding not found. Check the link.")
-    w, guests = found
-    rows = [g.to_dict() for g in guests]
-    return {"title": w.title, "show_up_rate": w.show_up_rate, "summary": summary(w, guests), "guests": rows}
+
+
+def family_view(wid: str, key: str) -> dict:
+    w, guests = store().load(wid) or (None, [])
+    check_key(w, key)
+    return {"title": w.title, "share": w.share, "rates": w.rates, "summary": summary(w, guests),
+            "guests": [g.to_dict() for g in guests]}
+
+
+def caterer_view(share: str) -> dict:
+    """Numbers only: no names and nothing a guest wrote."""
+    found = store().by_share(share)
+    if not found:
+        raise Http(404, "This sheet link is not valid.")
+    keep = ("id", "name", "date", "plates", "low", "high", "food", "likely")
+    return {"title": found[0].title, "safety": found[0].rates["safety"],
+            "functions": [{k: f[k] for k in keep} for f in summary(*found)["functions"]]}
 
 
 def guest_view(w: Wedding, g: Guest) -> dict:
@@ -120,13 +133,8 @@ def guest_view(w: Wedding, g: Guest) -> dict:
             "readings": g.to_dict()["readings"]}
 
 
-def post_reply(token: str, body: dict) -> dict:
-    found = store().by_token(token)
-    if not found:
-        raise Http(404, "This invitation link is not valid.")
-    w, g, version = found
-    said = text(body.get("text"), MAX_TEXT, "Reply")
-    if sum(m["from"] == "guest" for m in g.messages) >= MAX_REPLIES:
+def read_and_save(w: Wedding, g: Guest, version: int, said: str, limit: int) -> Guest:
+    if sum(m["from"] == "guest" for m in g.messages) >= limit:
         raise Http(429, "That is a lot of replies. Please call the family for any more changes.")
     try:
         g = reader()(w, g, said)
@@ -136,11 +144,85 @@ def post_reply(token: str, body: dict) -> dict:
         g.messages += [{"from": "guest", "text": said},
                        {"from": "agent", "text": "Thank you. The family will read your message themselves."}]
         g.notes.append(f"Please read this reply yourself: {said[:150]}")
+    save(w.id, g, version)
+    return g
+
+
+def save(wid: str, g: Guest, version: int) -> None:
     try:
-        store().save_guest(w.id, g, version)
+        store().save_guest(wid, g, version)
     except Conflict:
-        raise Http(409, "Another reply was being saved. Please send it again.") from None
-    return guest_view(w, g)
+        raise Http(409, "Someone else just changed this family. Please try again.") from None
+
+
+def post_reply(token: str, body: dict) -> dict:
+    found = store().by_token(token)
+    if not found:
+        raise Http(404, "This invitation link is not valid.")
+    w, g, version = found
+    return guest_view(w, read_and_save(w, g, version, text(body.get("text"), MAX_TEXT, "Reply"), MAX_REPLIES))
+
+
+def find_guest(wid: str, gid: str) -> tuple[Guest, int]:
+    found = store().guest(wid, gid)
+    if not found:
+        raise Http(404, "That family is not on the list.")
+    return found
+
+
+def edit_guest(w: Wedding, gid: str, body: dict) -> dict:
+    """The hosts correct a family by hand. Their word beats the agent's."""
+    g, version = find_guest(w.id, gid)
+    names = {f.id: f.name for f in w.functions}
+    if "readings" in body:
+        new = body["readings"]
+        if not isinstance(new, dict) or not set(new) <= set(names):
+            raise Http(400, "Unknown function")
+        for fid, r in new.items():
+            if r is None:
+                g.readings.pop(fid, None)
+                continue
+            if not isinstance(r, dict):
+                raise Http(400, "Each answer needs a status")
+            counts = {k: number(r.get(k) or 0, 0, 60, "Count") for k in
+                      ("people_min", "people_max", "jain", "veg", "nonveg")}
+            try:
+                g.readings[fid] = Reading(str(r.get("status")), **counts).check()
+            except BadReading as e:
+                raise Http(400, f"{names[fid]}: {e}") from None
+        g.question = ""
+        g.messages.append({"from": "family", "text": "Changed by hand"})
+    if "invited" in body:
+        g.invited = number(body["invited"], 1, 60, "Number invited")
+    if body.get("notes_done") is True:
+        g.notes = []
+    save(w.id, g, version)
+    return g.to_dict()
+
+
+def family_action(method: str, wid: str, rest: str, body: dict, key: str) -> dict:
+    w, ttl = store().meta(wid) or (None, 0)
+    check_key(w, key)
+    if method == "PATCH" and rest == "":
+        for k, v in body.items():
+            if k not in DEFAULT_RATES:
+                raise Http(400, "Unknown setting")
+            w.rates[k] = number(v, 50 if k == "safety" else 0, 99 if k == "safety" else 100, "Percentage")
+        store().save_rates(w)
+        return w.rates
+    if method == "POST" and rest == "/guests":
+        g = Guest("x" + secrets.token_hex(4), text(body.get("name"), 60, "Family name"),
+                  number(body.get("invited", 1), 1, 60, "Number invited"), secrets.token_urlsafe(12))
+        store().add_guest(wid, g, ttl)
+        return g.to_dict()
+    if m := re.fullmatch(r"/guests/(\w+)", rest):
+        if method == "PATCH":
+            return edit_guest(w, m[1], body)
+    if m := re.fullmatch(r"/guests/(\w+)/reply", rest):
+        if method == "POST":
+            g, version = find_guest(wid, m[1])
+            return read_and_save(w, g, version, text(body.get("text"), MAX_CHAT, "Reply"), 40).to_dict()
+    raise Http(404, "Not found")
 
 
 def route(method: str, path: str, headers: dict, body: dict) -> dict:
@@ -148,9 +230,13 @@ def route(method: str, path: str, headers: dict, body: dict) -> dict:
         return respond(201, create(demo.TITLE, demo.FUNCTIONS, demo.guests(), 7))
     if method == "POST" and path == "/api/weddings":
         return respond(201, post_wedding(body))
-    if m := re.fullmatch(r"/api/weddings/([\w-]+)", path):
-        if method == "GET":
-            return respond(200, family_view(m[1], headers.get("x-family-key", "")))
+    if m := re.fullmatch(r"/api/weddings/([\w-]+)((?:/\w+)*)", path):
+        key = headers.get("x-family-key", "")
+        if method == "GET" and not m[2]:
+            return respond(200, family_view(m[1], key))
+        return respond(200, family_action(method, m[1], m[2], body, key))
+    if (m := re.fullmatch(r"/api/caterer/([\w-]+)", path)) and method == "GET":
+        return respond(200, caterer_view(m[1]))
     if m := re.fullmatch(r"/api/g/([\w-]+)", path):
         if method == "POST":
             return respond(200, post_reply(m[1], body))
@@ -161,6 +247,11 @@ def route(method: str, path: str, headers: dict, body: dict) -> dict:
     if method == "GET" and not path.startswith("/api/"):
         file = WEB / PAGES.get(path, path.lstrip("/"))
         if file.resolve().parent == WEB.resolve() and file.is_file() and file.suffix in TYPES:
+            if file.suffix == ".woff2":
+                r = respond(200, base64.b64encode(file.read_bytes()).decode(), TYPES[file.suffix])
+                r["isBase64Encoded"] = True
+                r["headers"]["cache-control"] = "public, max-age=31536000, immutable"
+                return r
             return respond(200, file.read_text("utf-8"), TYPES[file.suffix])
     raise Http(404, "Not found")
 

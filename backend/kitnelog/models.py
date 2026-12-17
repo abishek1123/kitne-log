@@ -74,13 +74,19 @@ class Guest:
         return cls(**d)
 
 
+# Chance, in percent, that a family turns up given what they said. These are assumptions the
+# hosts can change, not measurements. "safety" is how sure they want to be of enough food.
+DEFAULT_RATES = {"coming": 90, "unsure": 50, "waiting": 50, "safety": 90}
+
+
 @dataclass
 class Wedding:
     id: str
     title: str
     family_key: str
     functions: list[Function]
-    show_up_rate: float = 0.5  # assumed share of "maybe" and silent guests who turn up
+    share: str = ""  # token of the read-only caterer sheet
+    rates: dict[str, int] = field(default_factory=lambda: dict(DEFAULT_RATES))
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -88,7 +94,7 @@ class Wedding:
     @classmethod
     def from_dict(cls, d: dict) -> "Wedding":
         d = dict(d)
-        d["show_up_rate"] = float(d.get("show_up_rate", 0.5))
+        d["rates"] = {k: int(v) for k, v in d["rates"].items()}
         d["functions"] = [
             Function(f["id"], f["name"], f.get("date", ""), int(f.get("plate_cost", 0)))
             for f in d["functions"]

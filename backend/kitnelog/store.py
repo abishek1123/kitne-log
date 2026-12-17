@@ -39,6 +39,7 @@ class DynamoStore:
                 b.put_item(Item={"pk": f"W#{wedding.id}", "sk": f"G#{g.id}", "ttl": ttl, "v": 0,
                                  "data": _clean(g.to_dict())})
                 b.put_item(Item={"pk": f"T#{g.token}", "sk": "T", "ttl": ttl, "wid": wedding.id, "gid": g.id})
+            b.put_item(Item={"pk": f"S#{wedding.share}", "sk": "S", "ttl": ttl, "wid": wedding.id})
 
     def load(self, wid: str) -> tuple[Wedding, list[Guest]] | None:
         from boto3.dynamodb.conditions import Key
@@ -65,6 +66,27 @@ class DynamoStore:
         if not meta or not row:
             return None
         return Wedding.from_dict(meta["data"]), Guest.from_dict(row["data"]), int(row["v"])
+
+    def by_share(self, share: str) -> tuple[Wedding, list[Guest]] | None:
+        s = self.table.get_item(Key={"pk": f"S#{share}", "sk": "S"}).get("Item")
+        return self.load(s["wid"]) if s else None
+
+    def meta(self, wid: str) -> tuple[Wedding, int] | None:
+        row = self.table.get_item(Key={"pk": f"W#{wid}", "sk": "META"}, ConsistentRead=True).get("Item")
+        return (Wedding.from_dict(row["data"]), int(row["ttl"])) if row else None
+
+    def guest(self, wid: str, gid: str) -> tuple[Guest, int] | None:
+        row = self.table.get_item(Key={"pk": f"W#{wid}", "sk": f"G#{gid}"}, ConsistentRead=True).get("Item")
+        return (Guest.from_dict(row["data"]), int(row["v"])) if row else None
+
+    def save_rates(self, wedding: Wedding) -> None:
+        self.table.update_item(Key={"pk": f"W#{wedding.id}", "sk": "META"}, UpdateExpression="SET #d.rates = :r",
+                               ExpressionAttributeNames={"#d": "data"}, ExpressionAttributeValues={":r": wedding.rates})
+
+    def add_guest(self, wid: str, g: Guest, ttl: int) -> None:
+        with self.table.batch_writer() as b:
+            b.put_item(Item={"pk": f"W#{wid}", "sk": f"G#{g.id}", "ttl": ttl, "v": 0, "data": _clean(g.to_dict())})
+            b.put_item(Item={"pk": f"T#{g.token}", "sk": "T", "ttl": ttl, "wid": wid, "gid": g.id})
 
     def save_guest(self, wid: str, guest: Guest, version: int) -> None:
         from botocore.exceptions import ClientError
