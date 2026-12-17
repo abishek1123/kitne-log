@@ -1,8 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plate count | Kitne Log?</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
 <header class="top"><div class="wrap"><div class="bar"><a class="brand" href="/">Kitne Log?</a><span id="replied"></span></div>
-<h1 id="title">Loading…</h1><div class="plates" id="plates" aria-live="polite"></div></div></header>
-<main><p class="error" id="error" role="alert"></p><div class="cols" id="cols" hidden>
-<section><h2>Call these first</h2><p class="soft">Their answers change your count the most.</p><ol class="list" id="chase"></ol></section>
-<section><h2>Every family</h2><p class="soft" id="rule"></p><ul class="list" id="guests"></ul></section></div></main>
+<div class="head"><h1 id="title">Loading…</h1><button class="gold" id="import" hidden>Add WhatsApp chat</button></div><div class="plates" id="plates" aria-live="polite"></div></div></header>
+<main><p class="error" id="error" role="alert"></p><div id="body" hidden>
+<div class="tools"><a class="btn quiet" id="sheet" target="_blank" rel="noopener">Sheet for the caterer</a><button class="quiet" id="keep">Copy this page's link</button><button class="quiet" id="new">Add a family</button></div>
+<div class="cols"><section><h2>Call these first</h2><p class="soft">Their answers change your count the most.</p>
+<label for="lang" class="soft">Reminder language</label><select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option></select>
+<ol class="list" id="chase"></ol>
+<h2 id="odds">How sure do you want to be?</h2><p class="soft">These chances are guesses until you set them. You know your family.</p><div id="sliders"></div></section>
+<section><h2>Every family</h2><div class="filters" id="filters"><input id="q" type="search" placeholder="Find a family" aria-label="Find a family"></div><ul class="list" id="guests"></ul></section></div></div></main>
+<dialog id="chat" aria-labelledby="chat-title"><h2 id="chat-title">Add a WhatsApp chat</h2><div id="chat-body"></div></dialog>
 <script type="module" src="/family.js"></script></body></html>

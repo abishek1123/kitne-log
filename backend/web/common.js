@@ -17,10 +17,11 @@ export async function api(method, path, body, headers = {}) {
   return data;
 }
 const people = (lo, hi) => (lo === hi ? `${lo}` : `${lo}–${hi}`);
-export function describe(r) {
-  if (!r) return "not said yet";
-  if (r.status === "not_coming") return "not coming";
-  const food = [["jain", "Jain"], ["veg", "veg"], ["nonveg", "non-veg"]].filter(([k]) => r[k]).map(([k, n]) => `${r[k]} ${n}`).join(", ");
-  const n = r.status === "unsure" ? (r.people_max ? `maybe, up to ${r.people_max}` : "maybe") : people(r.people_min, r.people_max);
+const EN = ["not said yet", "not coming", "maybe", "Jain", "veg", "non-veg"];
+export function describe(r, w = EN) {
+  if (!r) return w[0];
+  if (r.status === "not_coming") return w[1];
+  const food = [["jain", w[3]], ["veg", w[4]], ["nonveg", w[5]]].filter(([k]) => r[k]).map(([k, n]) => `${r[k]} ${n}`).join(", ");
+  const n = r.status === "unsure" ? (r.people_max ? `${w[2]} ${r.people_max}` : w[2]) : people(r.people_min, r.people_max);
   return food ? `${n} (${food})` : n;
 }
