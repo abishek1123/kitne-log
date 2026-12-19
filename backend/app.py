@@ -113,7 +113,8 @@ def check_key(w: Wedding | None, key: str) -> None:
 def family_view(wid: str, key: str) -> dict:
     w, guests = store().load(wid) or (None, [])
     check_key(w, key)
-    return {"title": w.title, "share": w.share, "rates": w.rates, "summary": summary(w, guests),
+    return {"title": w.title, "share": w.share, "rates": w.rates,
+            "on_device": os.environ.get("READER") == "local", "summary": summary(w, guests),
             "guests": [g.to_dict() for g in guests]}
 
 

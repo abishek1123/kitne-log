@@ -1,4 +1,6 @@
-"""Reads one guest's reply with a Strands agent on Amazon Bedrock.
+"""Reads one guest's reply with a Strands agent.
+
+The model runs on this computer through Ollama, or on Amazon Bedrock when deployed to AWS.
 
 The agent never does arithmetic on the wedding and never sees another guest.
 It can only call three tools, all bound to the guest who wrote the message.
@@ -13,6 +15,7 @@ from dataclasses import asdict
 from .models import BadReading, Guest, Reading, Wedding
 
 DEFAULT_MODEL = "global.amazon.nova-2-lite-v1:0"
+LOCAL_MODEL = "gemma4:e4b"
 MAX_TOOL_CALLS = 12
 
 SYSTEM = """You read replies to an Indian wedding invitation and record who is coming.
@@ -151,12 +154,26 @@ def bedrock_model():
     )
 
 
+def ollama_model():
+    """A model on this computer, so a family's chat never leaves it."""
+    from strands.models.ollama import OllamaModel
+    return OllamaModel(
+        os.environ.get("OLLAMA_HOST_URL", "http://127.0.0.1:11434"),
+        model_id=os.environ.get("MODEL_ID", LOCAL_MODEL), temperature=0, max_tokens=1200, keep_alive="30m",
+        options={"num_ctx": 8192}, additional_args={"think": os.environ.get("THINK") == "1"},
+    )
+
+
+def pick_model():
+    return ollama_model() if os.environ.get("READER") == "local" else bedrock_model()
+
+
 def read_reply(wedding: Wedding, guest: Guest, text: str, model=None) -> Guest:
     """Return an updated copy of the guest. Raises if the model call fails."""
     from strands import Agent
 
     draft = Draft(wedding, guest)
-    agent = Agent(model=model or bedrock_model(), tools=make_tools(draft),
+    agent = Agent(model=model or pick_model(), tools=make_tools(draft),
                   system_prompt=SYSTEM, callback_handler=None)
     answer = str(agent(build_prompt(wedding, guest, text))).strip()
     if draft.calls > MAX_TOOL_CALLS:

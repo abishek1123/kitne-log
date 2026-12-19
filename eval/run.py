@@ -1,8 +1,9 @@
 """Score a reader on the 100 test replies.
 
   python eval/run.py --reader baseline            keyword bot, no AWS needed
+  python eval/run.py --reader local               the agent, on a model in Ollama
   python eval/run.py --reader bedrock             the agent, needs AWS credentials
-  python eval/run.py --reader bedrock --model ID  try another Bedrock model
+  python eval/run.py --reader local --model ID    try another model
 
 A reply is right only if every function is right: status, fewest, most and food counts.
 """
@@ -10,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -79,20 +81,26 @@ def grade(row: dict, read, model) -> dict:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--reader", choices=["baseline", "bedrock"], required=True)
+    p.add_argument("--reader", choices=["baseline", "local", "bedrock"], required=True)
     p.add_argument("--model")
-    p.add_argument("--workers", type=int, default=3)
+    p.add_argument("--workers", type=int)
     p.add_argument("--misses", action="store_true", help="print every wrong reply")
     a = p.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to something narrower
+    os.environ["READER"] = a.reader
     if a.reader == "baseline":
         from kitnelog.baseline import read_reply as read
     else:
         from kitnelog.agent import read_reply as read
         if a.model:
-            import os
             os.environ["MODEL_ID"] = a.model
-    with ThreadPoolExecutor(a.workers) as ex:
-        done = list(ex.map(lambda r: grade(r, read, None), load()))
+    rows, done = load(), []
+    with ThreadPoolExecutor(a.workers or (1 if a.reader == "local" else 3)) as ex:
+        for d in ex.map(lambda r: grade(r, read, None), rows):
+            done.append(d)
+            if a.reader != "baseline":
+                print(f"\r  {len(done)}/{len(rows)} read, {sum(x['ok'] for x in done)} right", end="", flush=True)
+    print()
     by = defaultdict(list)
     for d in done:
         by[d["lang"]].append(d["ok"])

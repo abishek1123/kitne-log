@@ -1,9 +1,8 @@
-"""Run the whole app on this machine with an in-memory database.
+"""Run the whole app on this machine with an in-memory database. Easiest way: python run.py
 
-  python scripts/local.py              keyword reader, no AWS needed
-  READER=bedrock python scripts/local.py   the real agent, needs AWS credentials
-
-Needs: pip install "moto[dynamodb]" -r backend/requirements.txt
+  python scripts/local.py                   keyword reader, for working on the pages
+  READER=local python scripts/local.py      the agent, on a model in Ollama
+  READER=bedrock python scripts/local.py    the agent, on Amazon Bedrock
 """
 import base64
 import os
@@ -23,7 +22,8 @@ from kitnelog.store import DynamoStore  # noqa: E402
 # Bedrock calls must reach AWS for real; only DynamoDB is faked.
 mock = mock_aws(config={"core": {"mock_credentials": False, "passthrough": {"services": ["bedrock-runtime", "bedrock"]}}})
 mock.start()
-table = boto3.resource("dynamodb", region_name="ap-south-1").create_table(
+table = boto3.resource("dynamodb", region_name="ap-south-1", aws_access_key_id="local",
+                       aws_secret_access_key="local").create_table(
     TableName="local", BillingMode="PAY_PER_REQUEST",
     AttributeDefinitions=[{"AttributeName": a, "AttributeType": "S"} for a in ("pk", "sk")],
     KeySchema=[{"AttributeName": "pk", "KeyType": "HASH"}, {"AttributeName": "sk", "KeyType": "RANGE"}])

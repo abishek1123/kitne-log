@@ -139,7 +139,7 @@ function pickFile(message = "") {
   drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
   drop.ondragleave = () => drop.classList.remove("over");
   drop.ondrop = (e) => { e.preventDefault(); take([...e.dataTransfer.files]); };
-  box.replaceChildren(el("p", { className: "soft" }, "In WhatsApp, open the family group or a chat, then choose Export chat, without media. The file is opened on this device. Only the messages you choose next are sent to be read."), drop,
+  box.replaceChildren(el("p", { className: "soft" }, "In WhatsApp, open the family group or a chat, then choose Export chat, without media. " + (data.on_device ? "Everything stays on this computer. The AI runs here too." : "The file is opened on this device. Only the messages you choose next are sent to be read.")), drop,
     el("p", { className: "error", role: "alert" }, message), el("div", { className: "acts" }, button("Use the sample chat", async () => review([await (await fetch("/sample-chat.txt")).text()])), button("Close", () => dialog.close())));
 }
 async function take(files) {

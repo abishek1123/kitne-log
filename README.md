@@ -28,12 +28,13 @@ There are good ones, such as Wedd.ai, Weddingkart, Baraati and WedCount. The one
 ## How it works
 
 ```
-any page ──> API Gateway ──> Lambda ──> Strands agent ──> Amazon Bedrock (Nova 2 Lite)
-                                 │            │ record_attendance / ask_guest / note_for_family
-                                 │            v
-                                 └──────> DynamoDB
+your browser ──> app (Python) ──> Strands agent ──> model in Ollama, or Amazon Bedrock
+                     │               │ record_attendance / ask_guest / note_for_family
+                     │               v
+                     └─────────> DynamoDB (in memory when run locally)
 ```
 
+- **Built on [Strands Agents](https://strandsagents.com), AWS's open-source agent SDK.** The same agent runs on a laptop model or on Bedrock.
 - **The model reads, code counts.** The agent can only call three tools. All plate maths is plain Python in `backend/kitnelog/counting.py`, so the same replies always give the same number.
 - **Impossible readings are refused.** If the agent records 5 to 4 people, or more Jain plates than people, the tool says why and the agent tries again.
 - **It asks only when it has to.** "Coming for some of it!" gets one short question back, in the guest's language.
@@ -51,34 +52,37 @@ The chances start at 90% for a yes, and 50% for a maybe or a silent family. Thos
 | Reader | Right |
 |---|---|
 | Keyword bot (`backend/kitnelog/baseline.py`) | 28 / 100 |
-| Agent on Nova 2 Lite | not run yet |
+| Agent on Gemma 4 E4B, on a laptop | not run yet |
 
 The replies are written for this test, not collected from real guests.
 
 ```
 python eval/run.py --reader baseline
-python eval/run.py --reader bedrock --misses
+python run.py --score
 ```
 
 ## Run it
 
-**On AWS.** Open CloudShell in your AWS account, clone this repo, then:
+**On your own computer. No AWS account needed, and the chat never leaves it.** Install [Ollama](https://ollama.com/download) and Python 3.10 or newer, then:
 
 ```
-bash scripts/deploy.sh --score
+git clone https://github.com/abishek1123/kitne-log
+cd kitne-log
+python run.py
 ```
 
-It checks Bedrock, builds, deploys to `ap-south-1`, prints the link and scores the agent.
+The first run downloads the model (several GB), then the app opens in your browser. `python run.py --score` scores the agent on the 100 test replies.
 
-**On your machine, no AWS needed.** This uses the keyword bot instead of the agent, so it will misread messy replies.
+**On AWS.** Open CloudShell in your AWS account, clone this repo, then run `bash scripts/deploy.sh --score`. It checks Bedrock, builds, deploys to `ap-south-1`, prints the link and scores the agent. Only this route gives guests a link they can open on their own phones.
+
+**Tests:**
 
 ```
-pip install "moto[dynamodb]" pytest -r backend/requirements.txt
-python scripts/local.py
+pip install "moto[dynamodb]" pytest ollama -r backend/requirements.txt
 python -m pytest
 node --test tests/chat.test.mjs
 ```
 
-**Remove it:** `aws cloudformation delete-stack --stack-name kitne-log`
+**Remove it from AWS:** `aws cloudformation delete-stack --stack-name kitne-log`
 
 Fonts: Baloo 2, Baloo Thambi 2, Mukta and Mukta Malar by Ek Type, under the SIL Open Font License (see `licenses/`).
